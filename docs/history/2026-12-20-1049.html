@@ -1,0 +1,3880 @@
+<!doctype html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="utf-8">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/news-digest/icon.PNG?v=2">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1"
+>
+
+<meta
+name="theme-color"
+content="#f7f7f5"
+>
+
+<title>
+News Digest
+</title>
+
+<style>
+
+:root {
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --text: #161616;
+    --sub: #707070;
+    --line: #deded9;
+    --accent: #b3261e;
+}
+
+@media
+(prefers-color-scheme: dark) {
+
+    :root {
+        --bg: #111211;
+        --card: #1a1b1a;
+        --text: #f3f3f0;
+        --sub: #a6a6a1;
+        --line: #333431;
+        --accent: #ff8a80;
+    }
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    color: var(--text);
+
+    background:
+        var(--bg);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Hiragino Sans",
+        "Yu Gothic",
+        sans-serif;
+
+    line-height: 1.7;
+
+    -webkit-font-smoothing:
+        antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+.topbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 20;
+
+    backdrop-filter:
+        blur(16px);
+
+    -webkit-backdrop-filter:
+        blur(16px);
+
+    background:
+        color-mix(
+            in srgb,
+            var(--bg) 88%,
+            transparent
+        );
+
+    border-bottom:
+        1px solid
+        var(--line);
+}
+
+.topbar-inner {
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    min-height: 54px;
+
+    padding:
+        0 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+}
+
+.brand {
+
+    font-size:
+        .96rem;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        -.025em;
+}
+
+.update-badge {
+
+    color:
+        var(--sub);
+
+    font-size:
+        .74rem;
+
+    font-weight:
+        650;
+}
+
+main {
+
+    max-width:
+        900px;
+
+    margin:
+        0 auto;
+
+    padding:
+        42px 18px 80px;
+}
+
+.hero {
+
+    padding:
+        8px 0 34px;
+
+    border-bottom:
+        1px solid
+        var(--line);
+}
+
+.hero-label {
+
+    color:
+        var(--accent);
+
+    font-weight:
+        800;
+
+    font-size:
+        .72rem;
+
+    letter-spacing:
+        .12em;
+}
+
+.hero h1 {
+
+    margin:
+        8px 0;
+
+    font-size:
+        clamp(
+            2.15rem,
+            7vw,
+            4rem
+        );
+
+    line-height:
+        1.05;
+
+    letter-spacing:
+        -.065em;
+}
+
+.hero-meta {
+
+    color:
+        var(--sub);
+
+    font-size:
+        .86rem;
+}
+
+.quick {
+
+    margin:
+        28px 0 44px;
+
+    padding:
+        24px 26px;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius:
+        18px;
+}
+
+.section-kicker {
+
+    color:
+        var(--accent);
+
+    font-size:
+        .69rem;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        .13em;
+}
+
+.quick-title {
+
+    margin:
+        3px 0 12px;
+
+    font-size:
+        1.45rem;
+
+    letter-spacing:
+        -.035em;
+}
+
+.quick ul {
+
+    margin:
+        0;
+
+    padding-left:
+        1.2rem;
+}
+
+.quick li {
+
+    margin:
+        8px 0;
+}
+
+.section {
+
+    margin-top:
+        46px;
+}
+
+.section-heading {
+
+    margin-bottom:
+        15px;
+
+    padding-bottom:
+        10px;
+
+    border-bottom:
+        2px solid
+        var(--text);
+}
+
+.section-heading h2 {
+
+    margin:
+        2px 0 0;
+
+    font-size:
+        1.65rem;
+
+    line-height:
+        1.2;
+
+    letter-spacing:
+        -.04em;
+}
+
+.lead-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+    gap:
+        12px;
+}
+
+.lead-card {
+
+    background:
+        var(--card);
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius:
+        17px;
+
+    padding:
+        22px;
+
+    min-width:
+        0;
+}
+
+.lead-card:first-child {
+
+    grid-column:
+        1 / -1;
+
+    padding:
+        28px;
+}
+
+.eyebrow {
+
+    color:
+        var(--accent);
+
+    font-size:
+        .72rem;
+
+    font-weight:
+        800;
+
+    margin-bottom:
+        7px;
+}
+
+.lead-card h3 {
+
+    margin:
+        0 0 11px;
+
+    font-size:
+        1.18rem;
+
+    line-height:
+        1.48;
+
+    letter-spacing:
+        -.025em;
+}
+
+.lead-card:first-child h3 {
+
+    font-size:
+        clamp(
+            1.45rem,
+            4vw,
+            2rem
+        );
+}
+
+.lead-card p {
+
+    margin:
+        0;
+
+    font-size:
+        .95rem;
+}
+
+.card-meta {
+
+    margin-top:
+        16px;
+
+    padding-top:
+        12px;
+
+    border-top:
+        1px solid
+        var(--line);
+
+    color:
+        var(--sub);
+
+    font-size:
+        .76rem;
+
+    display:
+        flex;
+
+    gap:
+        10px;
+
+    align-items:
+        center;
+
+    flex-wrap:
+        wrap;
+}
+
+.card-meta a {
+
+    margin-left:
+        auto;
+
+    font-weight:
+        750;
+
+    text-decoration:
+        none;
+
+    color:
+        var(--text);
+}
+
+.headline-groups {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+    gap:
+        13px;
+}
+
+.headline-group {
+
+    background:
+        var(--card);
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius:
+        16px;
+
+    padding:
+        18px 20px 10px;
+
+    min-width:
+        0;
+}
+
+.headline-group h3 {
+
+    margin:
+        0 0 7px;
+
+    padding-bottom:
+        9px;
+
+    border-bottom:
+        1px solid
+        var(--line);
+
+    font-size:
+        1rem;
+}
+
+.headline-group ul {
+
+    list-style:
+        none;
+
+    margin:
+        0;
+
+    padding:
+        0;
+}
+
+.headline-group li {
+
+    padding:
+        11px 0;
+
+    border-bottom:
+        1px solid
+        var(--line);
+}
+
+.headline-group li:last-child {
+
+    border-bottom:
+        0;
+}
+
+.headline-group a {
+
+    display:
+        block;
+
+    font-weight:
+        650;
+
+    font-size:
+        .92rem;
+
+    line-height:
+        1.55;
+
+    text-decoration:
+        none;
+}
+
+.bbc-ja {
+
+    font-weight:
+        700;
+
+    color:
+        var(--text);
+}
+
+.bbc-en {
+
+    margin-top:
+        3px;
+
+    color:
+        var(--sub);
+
+    font-size:
+        .78rem;
+
+    font-weight:
+        500;
+
+    line-height:
+        1.45;
+}
+
+.headline-meta {
+
+    color:
+        var(--sub);
+
+    margin-top:
+        4px;
+
+    font-size:
+        .72rem;
+}
+
+.empty {
+
+    margin-top:
+        28px;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius:
+        17px;
+
+    padding:
+        32px 24px;
+
+    text-align:
+        center;
+
+    color:
+        var(--sub);
+}
+
+.footer {
+
+    margin-top:
+        58px;
+
+    padding-top:
+        20px;
+
+    border-top:
+        1px solid
+        var(--line);
+
+    color:
+        var(--sub);
+
+    text-align:
+        center;
+
+    font-size:
+        .74rem;
+}
+
+@media
+(max-width: 650px) {
+
+    main {
+
+        padding:
+            28px 13px 60px;
+    }
+
+    .topbar-inner {
+
+        padding:
+            0 14px;
+    }
+
+    .quick {
+
+        padding:
+            19px 18px;
+
+        border-radius:
+            15px;
+    }
+
+    .lead-grid,
+    .headline-groups {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .lead-card,
+    .lead-card:first-child {
+
+        grid-column:
+            auto;
+
+        padding:
+            18px;
+
+        border-radius:
+            15px;
+    }
+
+    .lead-card:first-child h3 {
+
+        font-size:
+            1.35rem;
+    }
+
+    .headline-group {
+
+        border-radius:
+            15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<div class="topbar-inner">
+
+<div class="brand">
+NEWS DIGEST
+</div>
+
+<div class="update-badge">
+8:07 ・ 12:07 ・ 20:07
+</div>
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<div class="hero-label">
+PERSONAL NEWS BRIEFING
+</div>
+
+<h1>
+今日のニュース
+</h1>
+
+<div class="hero-meta">
+
+2026年12月20日 10:49
+更新 ・ 新着
+120件
+
+</div>
+
+</section>
+
+
+<section class="quick">
+
+<div class="section-kicker">
+QUICK READ
+</div>
+
+<h2 class="quick-title">
+3分で把握
+</h2>
+
+<ul>
+<li>日本政府が定めた安保関連3文書に対し、米国防総省当局者は同盟国としての更なる防衛費増額を改めて要求しました。</li><li>北朝鮮の金正恩総書記が党中央委員会総会で重要演説を行い、国家発展に向けた闘争指針などを発表しました。</li><li>日銀の政策金利引き上げを受け、住宅ローンや企業融資だけでなく日本学生支援機構の有利子奨学金の利率が大幅に上昇し、利用者の負担が増加しています。</li><li>首都圏や山梨、長野などで大雪が予想されることから、中央道など主要高速道路で予防的通行止めが開始されました。</li><li>国土交通省は、通販などの「置き配」について指定場所へ届けた時点で配達完了とし、その後の盗難は補償対象外とする指針を示しました。</li><li>欧米では公的年金制度における現役世代の負担限界が顕著化しており、高齢化が進む日本にとっても国家財政と若手給与への悪影響が課題となっています。</li>
+</ul>
+
+</section>
+
+<section class="section">
+
+<div class="section-heading">
+
+<div>
+
+<div class="section-kicker">
+TOP STORIES
+</div>
+
+<h2>
+重要ニュース
+</h2>
+
+</div>
+
+</div>
+
+<div class="lead-grid">
+
+
+<article class="lead-card">
+
+<div class="eyebrow">
+国内
+</div>
+
+<h3>
+米国防総省、日本の安保3文書決定を受け防衛費の更なる増額を要求
+</h3>
+
+<p>
+米国防総省当局者は19日、日本政府が閣議決定した新たな国家安全保障戦略などの安保関連3文書に対し追加コメントを発表しました。米国は同盟国およびパートナー国に対して防衛費の増額を求めており、日本の防衛力強化に向けた更なる取り組みを改めて要求した形です。
+</p>
+
+<div class="card-meta">
+
+<span>
+Yahoo! 国内
+</span>
+
+<span>
+09:41
+</span>
+
+<a
+href="https://news.yahoo.co.jp/articles/f372dbd54b94ae61023f822d8bd283b858af06ad?source=rss"
+target="_blank"
+rel="noopener"
+>
+記事を読む ↗
+</a>
+
+</div>
+
+</article>
+
+<article class="lead-card">
+
+<div class="eyebrow">
+国際
+</div>
+
+<h3>
+北朝鮮の金正恩氏が党総会で「重要演説」 国家発展の闘争指針示す
+</h3>
+
+<p>
+北朝鮮の朝鮮中央通信は20日、金正恩国務委員長が19日の党中央委員会総会で重要演説を行ったと報じました。国家発展を実現するための新たな闘争指針や政策方針が示されたと見られます。
+</p>
+
+<div class="card-meta">
+
+<span>
+Yahoo! 国際
+</span>
+
+<span>
+10:35
+</span>
+
+<a
+href="https://news.yahoo.co.jp/articles/e695ddc94431ce0beb1131c9e3ac8e6503892704?source=rss"
+target="_blank"
+rel="noopener"
+>
+記事を読む ↗
+</a>
+
+</div>
+
+</article>
+
+<article class="lead-card">
+
+<div class="eyebrow">
+地域
+</div>
+
+<h3>
+日銀の利上げで有利子奨学金の利率が7倍以上に上昇 学生に負担増の影響
+</h3>
+
+<p>
+日銀が政策金利を1.5%程度へ引き上げた影響で、日本学生支援機構が運営する有利子奨学金の利率が大幅に上昇しています。利上げペースの加速により、住宅ローンや企業融資のみならず、学生や家庭の経済的負担が一段と高まっています。
+</p>
+
+<div class="card-meta">
+
+<span>
+Yahoo! 地域
+</span>
+
+<span>
+10:30
+</span>
+
+<a
+href="https://news.yahoo.co.jp/articles/0b2d33f88b8a513dbe476bc702a9536a92e21f2b?source=rss"
+target="_blank"
+rel="noopener"
+>
+記事を読む ↗
+</a>
+
+</div>
+
+</article>
+
+<article class="lead-card">
+
+<div class="eyebrow">
+国内
+</div>
+
+<h3>
+国交省が「置き配」の指針発表 お届け完了後の盗難は補償対象外に
+</h3>
+
+<p>
+国土交通省は18日、宅配の置き配サービスに関する指針を発表しました。事業者が指定場所に荷物を届けた時点で「配達完了」と定義し、その後に発生した盗難等のトラブルは事業者の補償対象外となるため、利用者への早期回収を呼びかけています。
+</p>
+
+<div class="card-meta">
+
+<span>
+Yahoo! 国内
+</span>
+
+<span>
+09:32
+</span>
+
+<a
+href="https://news.yahoo.co.jp/articles/6cfb814fb91b74220a8865eef71a3932f170a651?source=rss"
+target="_blank"
+rel="noopener"
+>
+記事を読む ↗
+</a>
+
+</div>
+
+</article>
+
+<article class="lead-card">
+
+<div class="eyebrow">
+地域
+</div>
+
+<h3>
+大雪の影響で中央道など主要高速道路が予防的通行止めを開始
+</h3>
+
+<p>
+大雪の警戒に伴い、中日本高速道路などは20日午前10時より中央自動車道の甲府昭和ICから岡谷JCTなどの区間で予防的通行止めを実施しました。首都圏や甲信越エリアを中心に交通障害への注意が必要です。
+</p>
+
+<div class="card-meta">
+
+<span>
+Yahoo! 地域
+</span>
+
+<span>
+10:30
+</span>
+
+<a
+href="https://news.yahoo.co.jp/articles/7ee399dd3de65a2bd0f7662f60e707d3d98cb678?source=rss"
+target="_blank"
+rel="noopener"
+>
+記事を読む ↗
+</a>
+
+</div>
+
+</article>
+
+<article class="lead-card">
+
+<div class="eyebrow">
+国際
+</div>
+
+<h3>
+先進国で年金制度の限界が顕著に 若者世代と国家財政を圧迫
+</h3>
+
+<p>
+現役世代の保険料と税金で高齢者を支える公的年金制度において、欧米先進国では限界が露呈し始めています。英紙の分析によると、高齢化が進む日本においても、若者の給与や国家財政を圧迫する構造的課題への対応が急務となっています。
+</p>
+
+<div class="card-meta">
+
+<span>
+Yahoo! 国際
+</span>
+
+<span>
+10:43
+</span>
+
+<a
+href="https://news.yahoo.co.jp/articles/21099f6c3d68e32045c121ecb85392b080a54813?source=rss"
+target="_blank"
+rel="noopener"
+>
+記事を読む ↗
+</a>
+
+</div>
+
+</article>
+
+<article class="lead-card">
+
+<div class="eyebrow">
+IT
+</div>
+
+<h3>
+米NISTがAIリスク管理フレームワークの改定案を公表
+</h3>
+
+<p>
+米国立標準技術研究所（NIST）は「AIリスクマネジメントフレームワーク（AI RMF）」の改定案を公開しました。企業や団体がAIを安全に導入・運用するための最新リスク管理基準の整備が進められています。
+</p>
+
+<div class="card-meta">
+
+<span>
+Yahoo! IT
+</span>
+
+<span>
+10:00
+</span>
+
+<a
+href="https://news.yahoo.co.jp/articles/f8706f23e5c146e8c6389105a1c6a9fe44124b86?source=rss"
+target="_blank"
+rel="noopener"
+>
+記事を読む ↗
+</a>
+
+</div>
+
+</article>
+
+
+</div>
+
+</section>
+
+<section class="section other-section">
+
+<div class="section-heading">
+
+<div>
+
+<div class="section-kicker">
+LATEST
+</div>
+
+<h2>
+その他の新着見出し
+</h2>
+
+</div>
+
+</div>
+
+<div class="headline-groups">
+
+
+<div class="headline-group">
+
+<h3>
+主要
+</h3>
+
+<ul>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/pickup/6606903?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+オートバイと車衝突 14歳意識不明
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 主要
+・
+10:02
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/pickup/6606902?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+車のドアパンチ 約半数泣き寝入り
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 主要
+・
+09:47
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/pickup/6606900?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+MIXI復調 mixi・モンストの次の柱
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 主要
+・
+09:32
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="headline-group">
+
+<h3>
+国内
+</h3>
+
+<ul>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/a1cdf47563af9893d602d4f7f8233dc2c1f58703?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+近鉄奈良線で人身事故 運転見合わせ(レスキューナウニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:45
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/6ee46d9c323dcaef4e135aadec51becd8f52b3fc?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+幼い娘を火事で失い絶望…なのになぜか警察がやって来て「おまえがやったんだろ」 冤罪の恐怖 無罪まで２１年かかった女性が、今も刑務所に通う理由(47NEWS)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:32
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/ff4a0c945e86415eaa7e4db3b0e90c6af720c9ef?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「とんでもないことをしてくれたな」年賀状用に“教師の住所”共有した中1男子が連日の叱責後に自死 父親「指導死の芽摘んで」教員志望の学生に嘆願(弁護士JPニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:17
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/4f3582e3cd3b7370b78fce0d9d6c9d28ac4dbc88?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+住宅に男性遺体、北海道 刃物所持疑いで女逮捕(共同通信)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:14
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/ceb884f4f207e421cddf68469143994b47beda77?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「普通は登らんやろ」「なんのための展示？」ニトリで4歳児が展示システムベッドに登り、店員が大声で注意…母親が怒るも、広報が明かした防犯カメラの“証拠映像”(集英社オンライン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/c8935f9c0dc42d3e2770189b388632c044407604?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+〈論説〉社会保障と消費税 二人三脚を守れるか(福祉新聞WEB)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/faa1517ab3e3092909f72c4ee175b090258d7062?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+教師が現場でスグ使える！ 生成AIのスゴ技！(教員養成セミナー)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/827ec541a07ec3b259611af376c716b4481e2208?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【最前線】企業が直面する「経済安全保障」緊迫する日中関係に相次ぐサイバー攻撃…高まるリスクと激動の世界情勢への備えとは？(読売テレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/580ce803bb67cc5cc3a0d18c3649fb375fefa62d?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+雪で高速道路など予防的通行止め始まる 首都圏の一部の高速道路など(テレビ朝日系（ANN）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+09:58
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/24e6deb9c1b3641a3c3b6b05a203fcf084e38953?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+トヨタ86で時速40キロ制限の市道を179キロ走行、2人死傷の疑いで逮捕の22歳男「記憶がない」と否認も…弁護士「争点にならない」と指摘(弁護士JPニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+09:58
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/e0edf038ae511d5a4e4ac4aec94915446bf69eed?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【速報】【大雪】埼玉県－山梨県を結ぶ国道140号・雁坂トンネル、予防的通行止めを開始(京都新聞)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+09:42
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/fc0d26890b86cff041b04b2b42c7bc75c91ab0f6?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+首都高速、中央道、圏央道の一部などで大雪への予防的通行止め始まる(テレビ朝日系（ANN）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+09:36
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/02780db8ce0cd281a409e5b8c49281185d7eadc4?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+同じギョーザ無人販売所で10日で3度盗難 現金も 男を逮捕 浜松(テレビ朝日系（ANN）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+09:34
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b4ef67d75cd796accb22d45d84acaeb9e43edf25?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+広島・広陵高野球部でまた不祥事 部員に「殴るぞ」体押し暴言(テレビ朝日系（ANN）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国内
+・
+09:31
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="headline-group">
+
+<h3>
+国際
+</h3>
+
+<ul>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/a3d409dc0c68d434b95fbab1bfe258fa7391ba4c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+フィリピンの海で20時間漂流…韓国人親子を劇的救助(中央日報日本語版)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:31
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/58458683f172b8c3b0568a3e2a55f504c8ff9907?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+海外メディアに「韓国株を安く買える」と売り込んだ大統領【12月15日付社説】(朝鮮日報日本語版)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/58b7e89d714ae013b1c2de65c0c6c21eb588a4aa?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+王滬寧氏はなぜ朝中の「戦略的関係」の設計者として表舞台に立ったのか(ハンギョレ新聞)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:29
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/43e1957dfe67c8578f1e7a49a3d6666351f27d5b?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+シーツで作ったロープで壁越え脱獄 ベルギー刑務所で男2人 独房の鉄格子切断(テレビ朝日系（ANN）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:26
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/e3f0eb9abfaa6b25de2c5a56591bab5b2aab9993?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+トランプとカエサル…共和政はいかにして崩壊するのか(ニューズウィーク日本版)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:20
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/d3fb998af86758ac0d4415a7beb23a7b96df979c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+李大統領が米から帰国の途に G20・首脳会談など外交日程終了(聯合ニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:20
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/44fccc63ea0c0ab6c69b4113f830388c9ff22742?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+ティールがフクヤマを痛烈批判 「歴史の終わり」をもたらすのは「最後の人間」ではなく「テクノ権威主義者」だ(クーリエ・ジャポン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:20
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/c84cdff254b847d3e5af1701384ce0c4c126637c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+マカオ、週次の歩行者による道路横断違反の検挙数は77件…前週から4割減、4週ぶり2桁に(マカオ新聞)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:20
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/cf2208a908ba4699e014d47dc70d5dcd8b37e409?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【コラム】歴史はいまの大韓民国をどのように記録するだろうか（2）(中央日報日本語版)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:12
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/f1f046c63318c26db0161a66141d1b10f5da483d?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【コラム】歴史はいまの大韓民国をどのように記録するだろうか（1）(中央日報日本語版)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:12
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/7837d9990125402d134ad8c769058bcd8b7a182b?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+英誌の指摘「消費税減税に固執したせいで高市は“期待外れな存在”になった」(クーリエ・ジャポン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+10:10
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/46b8659feccf76e2a27c96d7ba2dd3e0a7504e3e?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+９９歳の日本軍「慰安婦」被害者イ・ヨンスさんはいつまで待たされるのか【寄稿】(ハンギョレ新聞)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+09:49
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/a79f322857ed5922c1d8ad6e9c1ced5de56fc612?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+李大統領「朝鮮半島平和へトランプ氏を後押し」 首脳会談受け(聯合ニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+09:49
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/054e2c037860973089b4a73fb0eb1be63ebd44d7?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+トランプ長女の豪華ドレスに厳しい視線。G20夕食会の装いに「パンがなければケーキを食べれば」を体現しているの声(ハフポスト日本版)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+09:41
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/07801b0c901155def4b95d6a8433defb9c403c2a?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+仕事ができる人は、なぜいきなり問題解決しようとしないのか？…元メルカリCOOが明かす「問題の本質」を見抜く3つの視点(ニューズウィーク日本版)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+09:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/120f09d96ff9cca0962706df3d084c058056224d?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+保守団体の集会でバンス氏にやじ、極右配信者の支持者たちが組織的に実行 米フェニックス(CNN.co.jp)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 国際
+・
+09:30
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="headline-group">
+
+<h3>
+経済
+</h3>
+
+<ul>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/37c308eafa4bb2078b743ad718e0113f45b2fc90?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+運ばれてきた瞬間、目が釘付け…びっくりドンキーの“欲張りすぎるデザート”見た目のインパクトがすごすぎる！「天才的な組み合わせ」「もっと食べたくなる」《実食レビュー》(ダイヤモンド・オンライン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:42
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/4166d2c749e33f6f7a8a6c5d1d3cd46baaf9db18?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+韓国空軍が初のジェット軍用輸送機「C-390」初号機を受領！ C-130Jより約29％高速(乗りものニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:42
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/a7f9f6027f3f7887886d063ad09d432d6fe887d6?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【久世福商店】2027年の干支「未」の型抜きバウムなど正月商品展開、気軽に贈れる“プチ御年賀”を提案(食品産業新聞社ニュースWEB)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:36
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/0b1cac48aac1bcce1987485e669390278dd57bcf?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+各社でデビューした「特徴的な新車」たち、そして消えた車両や変更された「名前」も 鉄道業界の2026年を振り返る(鉄道コム)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:35
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b56c2db2a596a92b9a02599103f2140549cf4af6?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+異なる知見との出合い、対話を促進 革新呼び込むコワーキングスペース セガサミーHD 月刊Biz・switch(産経新聞)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/e7f37dd58492bcb92d86dab90b496b781d43989b?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「12月から国の補助が出ても、生きていけませんよ…」年金手取り月17万円・74歳夫婦、11月の電気代〈3万1,200円〉で崖っぷち【FPが“暖房は止めず、家計の赤字を埋める方法”を助言】(THE GOLD ONLINE（ゴールドオンライン）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/a000d2d48991bfa6b2977f6a03069b3c6ce8f577?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+動画生成AI「PixVerse V7」、最大60秒を一度に生成 1080pで1秒22円(36Kr Japan)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/d57fa34721780d4901b37de1a6d42c2c3beb5552?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【上の階の騒音】子どもの足音で「約126万円」の賠償、別の裁判では563万円余を求めても「0円」。何が違った？東京地裁の2つの判決を比較(LIMO)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:29
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/4ba037b7fc8be869f77878e29ce37ba43e5fe2d4?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+二人以上世帯「貯蓄100万円未満」は10.1％、「貯蓄4000万円以上」は15.2％。平均2059万円を下回る世帯は66.1％に(LIMO)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:19
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/2ee571bdcf8891a4b692f3a1d4e2384163bb8ea7?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+売れなくなったレコードを作り続け…｢アジア唯一｣と呼ばれた老舗メーカーが過去最高の年商70億円になるまで(プレジデントオンライン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:15
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/a85a4f5d8e64d5d61d86e587a9b9228543204ba8?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+新型SUV「アヴァンシア」公開も…ホンダ、ブランド発信拠点を新設(ニュースイッチ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:13
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/2dff9451470e6bc5044aa85fe29bca4094d280c0?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+通院や買い物で毎日着てしまう…！ワークマンの“大人かわいいアウター”羽織った瞬間からあたたかい！「ダボッと感が可愛い」「とても暖かいです」《購入レビュー》(ダイヤモンド・オンライン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:12
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/31bcff9604aabae013cb0f61fd47fbaf74804915?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+電気自動車なのに変速ショックと6気筒音を再現！ 680psのメルセデスAMG「C 53」(Auto Messe Web)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:10
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/9f475d318fccc1288ef13bf2df1533a61ea705f9?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+日産「ノート」の上質仕様「オーテックライン」とは？ 専用16インチアルミ＆しっとりとした質感のシートを採用(くるまのニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:10
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/6a3c7c2aa5b4b41184e8d937a9a62560e43b5e6e?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+50代おじさん、愛車の音質が無料でアップ!? カロッツェリアの車種専用チューニングを試してみた(MotorFan)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:03
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/e18e598ab623cfd533b438d148a3b62e27b4c776?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+都営住宅のシルバーピア、次の募集は2月上旬。8月募集の単身者向は42戸に1924人が申し込んだ。二人世帯向の倍率は？(LIMO)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:01
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/659376728ed4565e3e1b36d50ba332bcb821b936?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+フィジカルAIで長距離トラックは新時代に!? 大型トラックの公道・無人・商用運行が米国で始まる(ベストカーWeb)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/5eeaf72b4e560cb0c5ccb79eec5236a7c761d9bc?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+王ちゃんと2人で巨人の大砲になってくれ…《監督就任2年目の長嶋茂雄》が張本勲に移籍を決断させた劇的な舞台裏(東洋経済オンライン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/771fc62f02f68ee1c11d7cfcb96302e2ac158b0c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「今が売り時」と言いながら、実は一番買っている…年収3,000万円以上の不動産投資家が〈売りも買いも突出する〉不思議な動き(THE GOLD ONLINE（ゴールドオンライン）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/e0a089c65a972ea496a2c47a07af9ca514f61681?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「中国スパイ疑惑」で米議会に追及されたエヌビディアCEO…約260億ドルの株式を移したとされる「巨額の相続税対策」とは？【国際税理士が解説】(THE GOLD ONLINE（ゴールドオンライン）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/98827a16c18b7674b8a5af7a80b86d4c829e4e71?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+那須塩原に「クルマの総合テーマパーク」誕生…3施設を一体運営、2027年1月以降リニューアル(レスポンス)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/2ae3e39403e1cd3c393286c2a04b0f02a1b9bb21?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+都会派じゃないアクティブ派のクロスオーバーSUV！日産「エクストレイル」vs.スバル2代目「フォレスター」【歴史を飾ったライバル対決048】(MotorFan)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/2c116a66065cbf4fc7c636fbf837d020e3536b6e?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「ラッシュ」がCBD配合のセルフケアコレクション全4種を発売 バスボムやマッサージオイルなど(WWDJAPAN.com)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/47b777afe05503547d7a279652e049fc00fd71e7?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+アメリカン・マッスルカーの象徴「シボレーカマロ」の狙い目を探る【迷える中古車ノマドへ：36】(MotorFan)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:45
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/832f5a32108b140f27da06ee28079c6b39409be9?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「カード類がスッキリする」ノースフェイスの“ぺたんこミニ財布”カードが15枚も入って天才すぎ！「厚みもなく使いやすい」「診察券を入れてます」《購入レビュー》(ダイヤモンド・オンライン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:42
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/54899c8079d455126c773ec43b9b5be210578639?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「信じられないほど迫力ある」客室窓のすぐそばを別の旅客機が飛行、その一部始終が公開…でもなぜ可能？(乗りものニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:42
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/0f3c2af2ff1e173c34369b8c1c5ed119cc6ea4fb?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【赤城乳業】クリームチーズ「キリ」を再現したアイス「クリームチーズアイス リッチな濃厚仕立て」発売(食品産業新聞社ニュースWEB)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:40
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/c68d5ed2d62394914a9eb181e0b78f1b3cb89688?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+世界遺産・二条城近くにマクドナルド 京都らしい和の趣(テレビ朝日系（ANN）)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:36
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/556a48ca8bd2a04b8831139df8e481e67a5903a3?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+出光興産 製造技術部人事総務課 大川博子さん 女性エンジニアの力引き出す支援 月刊Biz・みんなのDEI(産経新聞)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:31
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/396b01a8e662e99f502c8a6d50b874ca09ea372a?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+《平将門の首塚》炎上事件の後に豪雨や地震、なぜ1000年以上たった今も「祟り」と恐れられるのか(東洋経済オンライン)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/2ca779575faad851c64dc8bbf7d2ce7d933716d6?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+貯金「2000万円」で老後を迎えるわが家。夫は「1000万円を配当利回り5％の株に投資すれば、年50万円の配当金がもらえる」と言いますが…。毎年「50万円ずつ」貯金を取り崩す場合と比べて、どちらのほうが老後資金を長持ちさせられるのでしょうか？(ファイナンシャルフィールド)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 経済
+・
+09:30
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="headline-group">
+
+<h3>
+IT
+</h3>
+
+<ul>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/d1b3bf2897602cbc5098438f95533ee81c18c81c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+母が5歳息子に「M!LK」の衣装を作ったら…出来栄えに9.3万いいね「すごすぎる」「完成度高い」(BuzzFeed Japan)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! IT
+・
+10:35
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/7e389ae9416ec95effcaad0db5b06cb23884ba86?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+外出先で簡易パーテーションにもなる「のぞき見防止できるPCバッグ」がサンコーから(AKIBA PC Hotline!)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! IT
+・
+10:05
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/bce094ef94915b8e4949f1e408a8b761a548f577?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+アンソロピック、AIが生物学データで見つけた発見候補数百件を公開 最大1億ドル助成(ビジネス＋IT)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! IT
+・
+09:55
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/713c5b829808489f09b45ea41bbb547eed6f95b9?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+Google、ローカルAI向け推論ランタイムを強化、NPUによる大幅な省電力化、GPUによる1.6倍の高速化など(窓の杜)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! IT
+・
+09:50
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="headline-group">
+
+<h3>
+地域
+</h3>
+
+<ul>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b1bf9cdb21eb467309f241d7a85b01596e65c576?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+立ち入り禁止の自動車専用道路に歩行者 乗用車にはねられ死亡 静岡・西富士道路(テレビ静岡NEWS)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:48
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/437e0650f91c5d13c2de845e8d40c59650b5481e?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+出来は「いい感じ」 クリスマス前にドームケーキづくり フルーツたっぷりオリジナル 岩手・宮古市(IBC岩手放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:47
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/81bbaee20071feca280d0a19efd42da632437522?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【大雪情報】東京23区で5センチ、多摩西部は20センチ予想…20日（日）昼過ぎから交通障害に注意・警戒【雨と風のシミュレーション】(チューリップテレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:47
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/25ad06a00452ee900c9515b40d921dce3e9ab779?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+60歳の父親を自宅で羽交い絞め 30代の息子を現行犯逮捕 家族間のトラブルか？ 静岡・磐田市(静岡朝日テレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:41
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b46be0d1e64797caa0b5516d61a7d9b448ca986c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+雪不足でスキー場がオープン延期…高気温が続き茶色い山肌むき出し「全く雪がない」 兵庫県(MBSニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:39
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/0574cb9be6a015807d153e4c0a6c9ff828a5171f?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+岩手県央部の１０代女性を誘拐 愛知の２０代男を逮捕【岩手】(IAT岩手朝日テレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:38
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/df58b0f6c41e009976f02ab423d4ad44a0ad781c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「アクセルとブレーキ踏み間違え」車の下敷きで女性死亡…車止めのポール倒して公園に突っ込む「暴走させてしまった」39歳男を現行犯逮捕 大阪・岸和田市(MBSニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:37
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b024531ae24a76d9414c7f1d8b5b06dfec80a6ab?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+スキーや絶景楽しんで 北海道七飯町の函館七飯スノーパーク20日オープン(函館新聞デジタル)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:36
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/673cdc1751cea62f483e05fe5e4284b69ccf947f?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+クリスマス礼拝厳かに 函館遺愛女子中学高校(函館新聞デジタル)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:35
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/02c3a32dab15f5193e25a0cfc20f11a3dbd04366?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+飲食店で客の３０代男性の頭部を平手で叩く 自称・タクシー運転手の男を現行犯逮捕 静岡市駿河区(静岡朝日テレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:34
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/d5aac52771e456a2d987928926aad6fb73a9089c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+ロケット「カイロス4号機」来年1月22日に打ち上げへ…機運を高める応援イベント「空まで届け」 和歌山・那智勝浦町(MBSニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:34
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/ff3a1f9565ead17a6054f4199216cedb771f65b2?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+市道脇の斜面で土砂崩れ 川をせき止める恐れがあり近隣の住民36世帯64人に避難指示 新潟・糸魚川市(ＢＳＮ新潟放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/f110a50865d30e639449ee696551bf763eb7739b?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【相方・中島さん没後20年】カンニング竹山、父の急死後に届いた14億円の支払い請求…「クソ親父がー!」開かずの金庫の中身に震えた兄の背中、2人で挑んだ最後の舞台と逆転のキレ芸誕生【後編】(NBC長崎放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b337517eec73a4ff9a1baab8f02c77279ba5d41d?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+クリスマス前に気になるマッチングアプリの実態 利用者の87％が実際に会えた、その後の関係は(福井新聞ＯＮＬＩＮＥ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/d8d26f8a7f2efc23fc38c98c46483eae2c132b2a?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+土砂崩れが発生 糸魚川市歌地区 土砂で市道がふさがれる 警戒レベル4避難指示発令 9世帯15人が避難所に避難（20日午前10時20分）《新潟》(TeNYテレビ新潟)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:30
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/d40ea548e56283657516d079aa6773a8028f5c23?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+早朝の住宅火災 60代女性がやけど（山形・米沢市）(テレビユー山形)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:29
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/4a0313fec6ce0a2e1196f0f771b4a50a07c903e9?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「血が出ています」瓶で客を殴りけがをさせた疑い 30歳の男を逮捕【徳島】(JRT四国放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:25
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/9d901fb1d126bb4e9229a712ac06092e4da2f6c7?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+鶴岡市の県道で軽貨物車と歩行者が衝突 一時意識不明で男性が救急搬送も、意識回復（山形）(テレビユー山形)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:24
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b90869abe4ebf052d6ddb978f575fd0c5443e3fe?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+咲見町に「Musカフェ」開業 再生コーヒーと魚料理 「ブラジルの食文化伝えたい」-熱海(伊豆新聞)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:23
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/c58479ab6fbc832fa14887d306905f382283f12b?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+ツバキの酵母使ったパンで新たな特産品開発 高校生や企業など15組が最終審査でプレゼン 金融機関が新事業やビジネスプランを支援するコンテスト 盛岡市(IBC岩手放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:22
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/7d22b47e21ebcdd78a082bfe91c56198b82740e9?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+高松市常磐町で酒気帯び運転した疑い 会社員の男を逮捕 香川(KSB瀬戸内海放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:16
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/94d03418e5d222fc5517774356668494b0220951?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【年末年始の新幹線ピーク】下り12月30日 上り1月3日(テレビ岩手ニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:15
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/d2bf507be2f94310a296a4d71cc333c4778baf9e?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「県盆栽連合展」 愛好家の力作が勢揃い(RBC琉球放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:12
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/5e1f132c04b358de7049b984a338406d6ab0f532?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+2階建てアパートの1室を焼く けが人なし 岡山・倉敷市(KSB瀬戸内海放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:09
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/6a60b99a85acd19e620a45fbd30c451d86151012?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+児童福祉施設などへクリスマスプレゼント贈呈 沖縄市(RBC琉球放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:08
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/b786159c6a5ec8ecee63edf8d6895622a19fccf1?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+歯ごたえしっかり、「大鰐温泉もやし」収穫進む(陸奥新報)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:05
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/bb9c672a865f2606d7b99ddd0ff2056c124f9a98?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【札幌市長選・ミライへの一票】市議4期15年→辞職し出馬の伴良隆氏―選考会で過半数獲得も「白票4票」＆党本部推薦”未達”の試練…自民は&quot;一枚岩&quot;になれるか〈北海道札幌市〉(北海道ニュースUHB)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:05
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/c99f2ede54588c63a54dd86668c7d3d9411d880c?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【札幌市長選・ミライへの一票】前衆院議員の荒井優氏が落選乗り越え出馬へ＿「もともと視野に入れて3年活動してきた」と明かす＿父の聡氏は”最初は反対”も…「経済成長につながる。教育は今すごく重要」と闘志(北海道ニュースUHB)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:05
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/bbc4417d30af792822437e5e8556e83896cee077?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+21歳女がラブホテルに滞在し焼き鳥弁当など無銭飲食した疑い、別事件で女をマークしていた警察は駐車場で待機「間違いないです」北海道函館市(HBCニュース北海道)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:04
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/85c6b56bc65ad4687fae25a5ec8cbf6fb4c670cf?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+家族連れらナイトミュージアム楽しむ／青森県黒石(陸奥新報)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:03
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/e25e978c9ccac8fa572e220f6aa82226bc955339?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「市長の○○でございます」 静岡県内5市で“ニセ市長メール”相次ぐ 企業のLINEアカウント要求 静岡県警が警戒(静岡新聞DIGITAL)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:01
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/852d28054c0719e21ec58cdb95418e9fc5676b63?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【排熱でトラブルも】データセンターに住民困惑…それでも都市部で増えるワケ 建設ストップには『法律の壁』共生策は「税優遇など“地域へのメリット”提供」も(MBSニュース)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/ce5199367a477dcedd1d56be3aed02c4e90bde8a?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+シマブク・カズヨシ選手「誰も満足はしていない」首位を支える快進撃の手応えと『J1』への決意 アルビレックス新潟(ＢＳＮ新潟放送)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/81d224bfc3b9816e9669236fc73d362f0d4274c4?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+【札幌市長選・ミライへの一票】IT企業元社長の入沢拓也氏 妻の涙と社員のエールを背に「道産子である誇りと札幌を何とかしたい」技術駆使し市政へ…初の民間企業出身の市長誕生なるか〈北海道〉(北海道ニュースUHB)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/59ba88b287bf7d67b7a9bf73df0e671f5e0b0a44?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「絶対何百回通ってますよ」大阪・梅田のど真ん中にひっそり「歯の神様の神社」が！？ 平成9年「ハブラシ感謝祭」写真のナゾ “歯止め”伝説で「農耕の神様」から「歯の神様」に？【兵動大樹今昔さんぽ】(関西テレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/5cd42ce24e2e5c0ece076be4c252b16a9b22b675?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+矢部太郎さんとやべみつのりさんが「ぼくとお父さん展」 旧尾崎テオドラ邸で(みんなの経済新聞ネットワーク)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+10:00
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/a621736e85d1b6a140affb25b7054848691f7f3b?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+金沢市の海岸で女性の遺体 サーフィンに訪れた男性が「人が倒れています」と通報(石川テレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+09:43
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/27f5b8fd26a7cf8d67a571574ffde146d4c28dfa?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+飲酒運転の摘発なし、免許証不携帯など19件…富山県内17か所で一斉取り締まり、18日から19日未明 警察官122人で検問(チューリップテレビ)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+09:37
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/0f102729b080166d993f25fdd08210a20ecd4ef4?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+頭などから出血の男性遺体、血のようなもの付着“なた”所持の40歳女を逮捕「何も話したくない」北海道弟子屈町の共同住宅(HBCニュース北海道)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+09:35
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://news.yahoo.co.jp/articles/08a89a506756e6245d7233cb391bafe41c4cd976?source=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div>
+「日本一早い新タマネギの産地」 浜松市で新年の出荷を前に目ぞろい会 暖冬で今季の生育も「回復」(静岡新聞DIGITAL)
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+Yahoo! 地域
+・
+09:30
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="headline-group">
+
+<h3>
+BBC Top
+</h3>
+
+<ul>
+
+<li>
+
+<a
+href="https://www.bbc.co.uk/news/articles/crgj3p62pw05o?at_medium=RSS&amp;at_campaign=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div class="bbc-ja">
+ケニアでハイキングブームが到来も、安全面の懸念から事故が急増
+</div>
+
+<div class="bbc-en">
+Hiking boom draws more Kenyans to the mountains despite safety concerns
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+BBC Top
+・
+10:15
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://www.bbc.co.uk/news/articles/c623j3r4g120o?at_medium=RSS&amp;at_campaign=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div class="bbc-ja">
+『スロー・ホース』原作者「ジャック・ローデンは素晴らしい007役になったはずだ」
+</div>
+
+<div class="bbc-en">
+Jack Lowden would have made a tremendous Bond, says Slow Horses author
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+BBC Top
+・
+10:06
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://www.bbc.co.uk/news/articles/cq702dgxz9wdo?at_medium=RSS&amp;at_campaign=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div class="bbc-ja">
+カイリー・ミノーグが新曲を語る「クリスマス1位は期待していない」
+</div>
+
+<div class="bbc-en">
+Kylie Minogue on her new track: &#x27;I&#x27;m not expecting a Christmas number one&#x27;
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+BBC Top
+・
+09:51
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://www.bbc.co.uk/news/articles/cjy5x549lenro?at_medium=RSS&amp;at_campaign=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div class="bbc-ja">
+非行少年と家庭で同居する取り組み、通常の刑務所よりも過酷との声
+</div>
+
+<div class="bbc-en">
+This family share a home with young offenders - and say it&#x27;s tougher than regular prison
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+BBC Top
+・
+09:49
+
+</div>
+
+</li>
+
+<li>
+
+<a
+href="https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&amp;at_campaign=rss"
+target="_blank"
+rel="noopener"
+>
+
+<div class="bbc-ja">
+AIボットに電話代理を頼んでみた結果と専門家の警告
+</div>
+
+<div class="bbc-en">
+I asked an AI bot to make my phone calls. Here&#x27;s what happened
+</div>
+
+</a>
+
+<div class="headline-meta">
+
+BBC Top
+・
+09:40
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<div class="footer">
+
+Yahoo!ニュース・BBCのRSSを取得し、
+Geminiで要約しています
+
+</div>
+
+</main>
+
+</body>
+
+</html>
